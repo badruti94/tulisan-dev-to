@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+  <title id="title">Clean Architecture layers and dependency direction</title>
+  <desc id="desc">Four concentric areas show Infrastructure outside Interface, Application, and Domain inside. Arrows show that external technologies communicate through interfaces toward the core.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="760" rx="28" fill="#f8fafc"/>
+  <text x="550" y="58" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">Clean Architecture</text>
+  <text x="550" y="92" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#475569">Ketergantungan mengarah ke inti aplikasi</text>
+
+  <g filter="url(#shadow)">
+    <rect x="62" y="125" width="976" height="530" rx="38" fill="#dbeafe" stroke="#60a5fa" stroke-width="3"/>
+    <rect x="146" y="174" width="808" height="432" rx="32" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+    <rect x="244" y="225" width="612" height="330" rx="28" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+    <rect x="351" y="278" width="398" height="224" rx="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+  </g>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="550" y="154" text-anchor="middle" font-size="23" font-weight="700" fill="#1e3a8a">Infrastructure</text>
+    <text x="550" y="203" text-anchor="middle" font-size="23" font-weight="700" fill="#5b21b6">Interface Adapters</text>
+    <text x="550" y="252" text-anchor="middle" font-size="23" font-weight="700" fill="#166534">Application</text>
+    <text x="550" y="356" text-anchor="middle" font-size="23" font-weight="700" fill="#92400e">Domain</text>
+  </g>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="17" fill="#334155" text-anchor="middle">
+    <text x="550" y="180">Database · ORM · HTTP Adapter · Cache · Queue · External APIs</text>
+    <text x="550" y="329">Controller · Presenter · Resolver · Validation · DTO</text>
+    <text x="550" y="395">Use Cases · Application Services · Business Workflows</text>
+    <text x="550" y="430">Entities · Value Objects · Repository Contracts</text>
+  </g>
+
+  <g fill="none" stroke="#334155" stroke-width="5" marker-end="url(#arrow)">
+    <path d="M 550 610 C 550 590 550 575 550 525"/>
+    <path d="M 550 525 C 550 500 550 485 550 460"/>
+  </g>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="17" fill="#334155">
+    <rect x="730" y="570" width="270" height="65" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="865" y="597" text-anchor="middle" font-weight="700">Arah dependency rule</text>
+    <text x="865" y="620" text-anchor="middle">Lapisan luar → lapisan dalam</text>
+  </g>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569" text-anchor="middle">
+    <text x="550" y="704">Lapisan dalam tidak boleh mengenal framework, database, atau protocol lapisan luar.</text>
+  </g>
+</svg>
